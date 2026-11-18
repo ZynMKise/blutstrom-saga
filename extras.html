@@ -19,7 +19,7 @@
       margin: 0;
       min-height: 100svh;
       background-color: var(--schwarz);
-      background-image: url("Seite%20im%20Aufbau.png");
+      background-image: url("Extras.webp");
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -139,6 +139,22 @@
       object-fit: contain;
       margin: 0 auto 0.5rem;
     }
+
+    .extras-mitteilung p { margin: 0 0 1.2rem; }
+    .extra-link {
+      display: inline-block;
+      padding: 0.75rem 1.2rem;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      text-decoration: none;
+      background: rgba(5, 5, 5, 0.78);
+      transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .extra-link:hover, .extra-link:focus-visible {
+      color: #fff0bd;
+      background: #17120b;
+      box-shadow: 0 0 12px rgba(216, 182, 106, 0.35);
+    }
   
 /* ===== Blutstrom-Saga: mobile Unterseiten (automatisch ergänzt) ===== */
 .mobile-menue-schalter { display: none; }
@@ -147,7 +163,7 @@
   body { background-image: none !important; background-attachment: scroll !important; overflow-x: clip; }
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none;
-    background: #050505 url("Seite%20im%20Aufbau.png") center center / cover no-repeat;
+    background: #050505 url("Extras.webp") center center / cover no-repeat;
     z-index: 0;
   }
   body > * { position: relative; z-index: 1; }
@@ -203,7 +219,67 @@
   .seiteninhalt .buchcover { max-width: min(100%, 230px) !important; height: auto !important; }
   .seiteninhalt .leitsatz { padding: 0.8rem !important; }
 }
-</style>
+
+
+    /* Erweiterbare Kachelübersicht für die Extras-Seite */
+    .seiteninhalt.extras-page {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.55rem; min-height: 100svh; padding: 3rem 300px 3rem 2rem;
+    }
+    .extras-page .seiten-kicker {
+      position: static; width: auto; color: var(--gold);
+      font: 600 0.8rem/1.4 system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .extras-page h1 {
+      position: static; width: auto; margin: 0; color: #fff0bd;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+    }
+    .extras-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 1.25rem; width: min(100%, 980px); margin-top: 1.25rem;
+    }
+    .extras-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      padding: 2rem;
+      color: var(--gold);
+      background-color: rgba(0, 0, 0, 0.8);
+      background-image:
+        radial-gradient(circle at 7% 24%, rgba(255, 248, 224, 0.9) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 15% 72%, rgba(216, 182, 106, 0.85) 0 1.2px, transparent 1.9px),
+        radial-gradient(circle at 23% 43%, rgba(255, 255, 255, 0.55) 0 0.7px, transparent 1.3px),
+        radial-gradient(circle at 31% 15%, rgba(255, 248, 224, 0.75) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 38% 83%, rgba(255, 255, 255, 0.6) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 48% 23%, rgba(216, 182, 106, 0.8) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 59% 78%, rgba(255, 248, 224, 0.75) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 66% 14%, rgba(255, 255, 255, 0.55) 0 0.7px, transparent 1.3px),
+        radial-gradient(circle at 74% 66%, rgba(216, 182, 106, 0.85) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 83% 32%, rgba(255, 248, 224, 0.85) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 92% 81%, rgba(255, 255, 255, 0.65) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 96% 17%, rgba(216, 182, 106, 0.7) 0 0.8px, transparent 1.5px);
+      text-shadow: 0 1px 6px #000;
+      border: 1px solid rgba(216, 182, 106, 0.28);
+      text-align: center;
+      text-decoration: none;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, text-shadow 0.2s ease;
+    }
+    .extras-tile:hover,
+    .extras-tile:focus-visible {
+      color: #fff0bd;
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(216, 182, 106, 0.38);
+      text-shadow: 0 0 7px rgba(216, 182, 106, 0.6);
+    }
+    @media (max-width: 760px) {
+      .seiteninhalt.extras-page { min-height: 80svh; padding: 2rem 1rem !important; }
+      .extras-grid { grid-template-columns: 1fr; width: 100%; margin-top: 1rem; }
+      .extras-tile { min-height: 160px; padding: 1.5rem; }
+    }
+
+  </style>
 </head>
 
 <body>
@@ -227,13 +303,13 @@
   </nav>
 
   <div class="seitenbereich">
-    <main class="seiteninhalt">
+    <main class="seiteninhalt extras-page">
       <p class="seiten-kicker">Blutstrom-Saga</p>
       <h1>Extras</h1>
 
-      <p class="extras-mitteilung">
-        Hier gibt es noch nichts zu sehen.
-      </p>
+      <div class="extras-grid" aria-label="Extras der Blutstrom-Saga">
+        <a class="extras-tile" href="Verbindungen.html">Verbindungen</a>
+      </div>
     </main>
   </div>
 
