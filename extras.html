@@ -235,7 +235,7 @@
       font-size: clamp(2rem, 5vw, 3.5rem);
     }
     .extras-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      display: grid; grid-template-columns: 1fr;
       gap: 1.25rem; width: min(100%, 980px); margin-top: 1.25rem;
     }
     .extras-tile {
@@ -265,6 +265,10 @@
       text-decoration: none;
       font-size: clamp(1.5rem, 3vw, 2rem);
       transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, text-shadow 0.2s ease;
+    }
+    .extras-tile--musik {
+      background: linear-gradient(rgba(0, 0, 0, 0.87), rgba(0, 0, 0, 0.87)),
+        #050505 url("Musik-Bild.webp") center 36% / cover no-repeat;
     }
     .extras-tile:hover,
     .extras-tile:focus-visible {
@@ -309,6 +313,7 @@
 
       <div class="extras-grid" aria-label="Extras der Blutstrom-Saga">
         <a class="extras-tile" href="Verbindungen.html">Verbindungen</a>
+        <a class="extras-tile extras-tile--musik" href="Musik.html">Musik</a>
       </div>
     </main>
   </div>
